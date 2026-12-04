@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw
 from reportlab.graphics.barcode.qrencoder import QRCode
 
 esc = html.escape
-STYLE = '*{box-sizing:border-box}html{font:17px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#1d2d35;background:#fafbfa}main,footer{max-width:49rem;margin:auto;padding:2rem 1.25rem}main{min-height:70vh}a{color:#17624d;text-underline-offset:.2em;overflow-wrap:anywhere}nav{display:flex;justify-content:space-between;border-bottom:1px solid #cddbd3;padding:.4rem 0 .8rem;font-size:.9rem}h1{font:600 clamp(2rem,5vw,3.2rem)/1.28 Georgia,"Songti SC",serif;margin:2rem 0}h2,h3,h4{line-height:1.4;margin:1.6em 0 .6em}p,li,aside,blockquote,td,summary{white-space:pre-line;overflow-wrap:anywhere}p{margin:.7em 0}blockquote,aside{border-left:3px solid #548574;padding:.55rem 1rem;margin:.8rem 0;background:#eff4f0}figure{margin:1rem 0}img{display:block;max-width:100%;height:auto}small,footer,figcaption{color:#4e5e56;font-size:.87rem}.scroll,pre{overflow-x:auto}table{border-collapse:collapse}td{border:1px solid #cddbd3;padding:.4rem .65rem}details{margin:1rem 0}summary{cursor:pointer}hr{border:0;border-top:1px solid #cddbd3}\n'
+STYLE = '*{box-sizing:border-box}html{font:17px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#1d2d35;background:#fafbfa}main,footer{max-width:49rem;margin:auto;padding:2rem 1.25rem}main{min-height:70vh}a{color:#17624d;text-underline-offset:.2em;overflow-wrap:anywhere}nav{display:flex;justify-content:space-between;border-bottom:1px solid #cddbd3;padding:.4rem 0 .8rem;font-size:.9rem}h1{font:600 clamp(2rem,5vw,3.2rem)/1.28 Georgia,"Songti SC",serif;margin:2rem 0}h2,h3,h4,h5{line-height:1.4;margin:1.6em 0 .6em}p,li,aside,blockquote,td,summary{white-space:pre-line;overflow-wrap:anywhere}p{margin:.7em 0}blockquote,aside{border-left:3px solid #548574;padding:.55rem 1rem;margin:.8rem 0;background:#eff4f0}figure{margin:1rem 0}img{display:block;max-width:100%;height:auto}small,footer,figcaption{color:#4e5e56;font-size:.87rem}.scroll,pre{overflow-x:auto}table{border-collapse:collapse}td{border:1px solid #cddbd3;padding:.4rem .65rem}details{margin:1rem 0}summary{cursor:pointer}hr{border:0;border-top:1px solid #cddbd3}\n'
 BASE = os.environ.get("PAGES_URL", "").rstrip("/")
 COLORS = {"green": "#287241", "blue": "#2259a2", "red": "#a33032", "orange": "#975815",
           "purple": "#72499a", "pink": "#993d70", "gray": "#595e63", "brown": "#775740", "yellow": "#786000"}
@@ -180,7 +180,7 @@ def render(blocks, children, folder, pages):
             nested = render(children[key], children, folder, pages)
         if list_tag:
             markup = f"<li{attrs}>{body}{nested}</li>"
-        elif kind in ("heading_1", "heading_2", "heading_3"):
+        elif kind in ("heading_1", "heading_2", "heading_3", "heading_4"):
             tag = "h" + str(1 + int(kind[-1]))
             markup = f"<{tag}{attrs}>{body}</{tag}>" + nested
         elif kind in ("paragraph", "quote", "callout", "to_do", "code", "equation"):
